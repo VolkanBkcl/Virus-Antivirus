@@ -1,0 +1,73 @@
+﻿<Window x:Class="AntivirusSim.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AntivirusSim"
+        mc:Ignorable="d"
+        Title="Antivirüs Tarama Simülasyonu" Height="520" Width="860">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+            <Button x:Name="BtnSelectFolder"
+                    Content="Klasör Seç"
+                    Width="110"
+                    Margin="0,0,8,0"
+                    Click="BtnSelectFolder_Click"/>
+
+            <TextBlock x:Name="TxtSelectedFolder"
+                       VerticalAlignment="Center"
+                       Text="(Klasör seçilmedi)"/>
+
+            <Button x:Name="BtnScan"
+                    Content="Taramayı Başlat"
+                    Width="140"
+                    Margin="12,0,0,0"
+                    Click="BtnScan_Click"/>
+
+            <Button x:Name="BtnCreateEicar"
+                    Content="EICAR Test Dosyası Oluştur"
+                    Width="200"
+                    Margin="12,0,0,0"
+                    Click="BtnCreateEicar_Click"/>
+
+            <CheckBox x:Name="ChkRealtime"
+                      Content="Gerçek zamanlı izleme"
+                      Margin="12,0,0,0"
+                      VerticalAlignment="Center"
+                      Checked="ChkRealtime_Checked"
+                      Unchecked="ChkRealtime_Unchecked"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1"
+                  x:Name="ListResults"
+                  Margin="0,0,0,12">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Dosya" DisplayMemberBinding="{Binding FilePath}" Width="420"/>
+                    <GridViewColumn Header="Durum" DisplayMemberBinding="{Binding Status}" Width="120"/>
+                    <GridViewColumn Header="Hash" DisplayMemberBinding="{Binding Hash}" Width="260"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+            <ProgressBar x:Name="ProgressScan"
+                         Height="18"
+                         Minimum="0"
+                         Maximum="100"
+                         Width="320"/>
+            <TextBlock x:Name="TxtStatus"
+                       VerticalAlignment="Center"
+                       Margin="8,0,0,0"
+                       Text="Hazır"/>
+        </StackPanel>
+    </Grid>
+</Window>
